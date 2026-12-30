@@ -1,7 +1,3 @@
--- KoreanV5 GitHub bootstrap
--- Repository: https://github.com/enhancementx/KoreanV5
--- The repository must be public for anonymous raw-file downloads.
-
 local OWNER = "enhancementx"
 local REPOSITORY = "KoreanV5"
 local BRANCH = "main"
