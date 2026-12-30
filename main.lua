@@ -21,14 +21,16 @@ if Queue and not shared.KoreanV5TeleportQueued then
     local premium = Licence.Premium == true
     local keyLiteral = string.format("%q", key)
     local premiumLiteral = premium and "true" or "false"
-    local initPath = Directory .. "/init.lua"
+    local initUrl = "https://raw.githubusercontent.com/enhancementx/KoreanV5/main/init.lua"
 
     local queuedScript = string.format([[
 if shared.KoreanV5QueueRan then return end
 shared.KoreanV5QueueRan = true
-local ok, source = pcall(readfile, %q)
-if not ok or type(source) ~= "string" then
-    warn("[KoreanV5] Could not read the cached loader after teleport")
+local ok, source = pcall(function()
+    return game:HttpGet(%q, true)
+end)
+if not ok or type(source) ~= "string" or source == "" or source == "404: Not Found" then
+    warn("[KoreanV5] Could not fetch the GitHub loader after teleport: " .. tostring(source))
     return
 end
 local chunk, compileError = loadstring(source, "KoreanV5/init")
@@ -37,7 +39,7 @@ if not chunk then
     return
 end
 chunk({Key = %s, Premium = %s})
-]], initPath, keyLiteral, premiumLiteral)
+]], initUrl, keyLiteral, premiumLiteral)
 
     pcall(Queue, queuedScript)
     pcall(function()
