@@ -132,6 +132,12 @@ local function DownloadProject(manifest)
             continue
         end
 
+        -- init.lua is already executing from the GitHub loadstring URL.
+        -- Do not request it a second time or require a cached local copy.
+        if relativePath == "init.lua" then
+            continue
+        end
+
         local targetPath = DIRECTORY .. "/" .. relativePath
         local isUserData = string.sub(relativePath, 1, 9) == "dropdown/"
         local shouldPreserve = isUserData and IsFile(targetPath)
@@ -161,7 +167,6 @@ local function DownloadProject(manifest)
     end
 
     local required = {
-        "init.lua",
         "main.lua",
         "games/bedwars.luau",
     }
